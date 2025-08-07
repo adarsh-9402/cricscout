@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Player Login</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #c8e6c9, #a5d6a7);
+            padding: 60px 20px;
+        }
+
+        .container {
+            background: #fff;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #43a047;
+            outline: none;
+            box-shadow: 0 0 4px rgba(67, 160, 71, 0.3);
+        }
+
+        button {
+            width: 50%;
+            background: #43a047;
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e7d32;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2e7d32;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Stylish Alert Box */
+        #customAlert {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: hsl(0, 8%, 74%);
+            color: #1e1e1e;
+            border: 2px solid hsl(0, 95%, 54%);
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            font-weight: bold;
+            font-size: 17px;
+            z-index: 9999;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            text-align: center;
+        }
+
+        #customAlert.show {
+            display: block;
+        }
+
+        #customAlert button {
+            margin-top: 12px;
+            padding: 8px 18px;
+            background-color: hsl(192, 82%, 58%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        #customAlert button:hover {
+            background-color: #3b92e4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Player Login</h2>
+    <form method="POST" onsubmit="return validateLoginForm()">
+        <input type="text" name="username" id="username" placeholder="Enter Username" required
+               pattern="^[A-Za-z0-9_]{4,20}$"
+               title="Username must be 4-20 characters long, letters, numbers or underscores.">
+
+        <input type="password" name="password" id="password" placeholder="Enter Password" required
+               title="Enter your password.">
+<center>
+        <button type="submit">Login</button></center>
+    </form>
+    <a class="back-link" href="{{ url_for('index') }}">← Back to Home</a>
+</div>
+
+<!-- Custom Stylish Alert -->
+<div id="customAlert">
+    <span id="alertMessage"></span><br>
+    <button onclick="document.getElementById('customAlert').classList.remove('show')">OK</button>
+</div>
+
+<script>
+    function showAlert(message) {
+        const alertBox = document.getElementById("customAlert");
+        document.getElementById("alertMessage").innerText = message;
+        alertBox.classList.add("show");
+    }
+
+    function validateLoginForm() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (username.length < 4 || username.length > 20) {
+            showAlert("Username must be 4-20 characters long.");
+            return false;
+        }
+
+        if (!password) {
+            showAlert("Password cannot be empty.");
+            return false;
+        }
+
+        return true;
+    }
+
+    // Show backend alert (if any)
+    window.onload = function () {
+        var backendMessage = "{{ request.args.get('message') | escape | replace('\n', ' ') if request.args.get('message') else '' }}";
+        if (backendMessage) {
+            let cleanedMessage = backendMessage.replace(/http:\/\/[^\/]+/, ""); // Remove port/hostname
+            showAlert(cleanedMessage);
+        }
+    };
+</script>
+
+</body>
+</html>

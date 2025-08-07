@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Players</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #c9d6ff, #e2e2e2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 32px;
+            color: #333;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        form input,
+        form button {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15);
+            background-color: #f9fbff;
+        }
+
+        button {
+            background: linear-gradient(to right, #007bff, #0056b3);
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #0056b3, #003f7f);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .back-link a:hover {
+            color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 24px;
+            }
+
+            form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Add Your Details</h2>
+    
+    <form method="POST" action="{{ url_for('add_player') }}">
+        <input name="name" placeholder="Name" required autofocus>
+        <input type="date" name="dob" placeholder="Date of Birth">
+        <input name="age" type="number" placeholder="Age">
+        <input name="gender" placeholder="Gender">
+        <input name="role" placeholder="Role (e.g., Batsman, Bowler)">
+        <input name="batting_style" placeholder="Batting Style">
+        <input name="bowling_style" placeholder="Bowling Style">
+        <input name="matches_played" type="number" placeholder="Matches Played">
+        <input name="runs_scored" type="number" placeholder="Runs Scored">
+        <input name="wickets_taken" type="number" placeholder="Wickets Taken">
+        <input name="country" placeholder="Country">
+        <input name="state" placeholder="State">
+        <input type="number" placeholder="contact number" maxlength="10" required />
+        <button type="submit">Submit Your Details</button>
+    </form>
+
+    <div class="back-link">
+        <a href="{{ url_for('index') }}">← Back to Home</a>
+    </div>
+
+</body>
+</html>

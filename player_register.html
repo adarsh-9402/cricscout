@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Player Registration</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 60px 20px;
+        }
+
+        .container {
+            background: #fff;
+            max-width: 420px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #1e88e5;
+            outline: none;
+            box-shadow: 0 0 4px rgba(30, 136, 229, 0.3);
+        }
+
+        button {
+            width: 100%;
+            background: #1e88e5;
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1565c0;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #1e88e5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Stylish Alert Box */
+        #customAlert {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fefefe;
+            color: #1e1e1e;
+            border: 2px solid #1e88e5;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            font-weight: bold;
+            font-size: 17px;
+            z-index: 9999;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            text-align: center;
+        }
+
+        #customAlert.show {
+            display: block;
+        }
+
+        #customAlert button {
+            margin-top: 12px;
+            padding: 8px 18px;
+            background-color: #1e88e5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        #customAlert button:hover {
+            background-color: #1565c0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Player Registration</h2>
+
+    <form method="POST" onsubmit="return validateForm(event)">
+        <input type="text" name="username" placeholder="Enter Username" required
+               pattern="^[A-Za-z0-9_]{4,20}$"
+               title="Username must be 4-20 characters long, using only letters, numbers, or underscores.">
+
+        <input type="password" name="password" id="password" placeholder="Enter Password" required
+               title="Password must be at least 8 characters and include uppercase, lowercase, number, and special character.">
+
+        <input type="password" id="confirm_password" placeholder="Confirm Password" required
+               title="Please confirm your password.">
+
+        <button type="submit">Register</button>
+    </form>
+
+    <a class="back-link" href="{{ url_for('index') }}">← Back to Home</a>
+</div>
+
+<div id="customAlert">
+    <span id="alertMessage"></span><br>
+    <button onclick="document.getElementById('customAlert').classList.remove('show')">OK</button>
+</div>
+
+<script>
+    function validateForm(event) {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm_password").value;
+
+        const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+        if (!strongRegex.test(password)) {
+            event.preventDefault();
+            showAlert("⚠ Password must be at least 8 characters and include uppercase, lowercase, number, and special character.");
+            return false;
+        }
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            showAlert("❗ Passwords do not match.");
+            return false;
+        }
+
+        return true;
+    }
+
+    function showAlert(message) {
+        const alertBox = document.getElementById("customAlert");
+        document.getElementById("alertMessage").innerText = message;
+        alertBox.classList.add("show");
+    }
+
+    window.onload = function () {
+        var backendMessage = {{ request.args.get('message') | tojson | safe }};
+        if (backendMessage) {
+            let cleanedMessage = backendMessage.replace(/https?:\/\/[^\/]+/i, "").trim(); // removes full hostname
+            showAlert(cleanedMessage);
+        }
+    }
+</script>
+
+</body>
+</html>
